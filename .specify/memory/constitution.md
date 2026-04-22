@@ -1,55 +1,67 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- Sync Impact Report
+Version Change: Template -> 1.0.0
+Modified Principles:
+- Added: I. Simplicity & Determinism
+- Added: II. Architecture & Separation
+- Added: III. Data Integrity (Memory-Only)
+- Added: IV. Interaction & Stability
+- Added: V. Code Quality & Readability
+Added Sections:
+- Success Criteria
+- Testing & Validation
+Templates requiring updates:
+- None (✅ Validated against plan/spec/tasks templates)
+Follow-up TODOs:
+- None
+-->
+
+# In-Memory Console Todo Application (Python) Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Simplicity & Determinism
+Simplicity is preferred over complexity. The application must exhibit deterministic behavior (same input → same output). All logic must be explicit with no hidden side effects. For Phase I, no AI features or randomness are permitted.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Architecture & Separation
+Clear separation of concerns is mandatory. Functions must have a single responsibility and are strictly preferred over global logic. No external dependencies are allowed (standard Python only).
+**Constraint**: For Phase I, the entire application must be contained in a single Python file.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Data Integrity (Memory-Only)
+Todos must be stored only in memory (list/dict). No file system or database usage is permitted.
+**Data Rules**:
+- Each todo must have a unique, incremental integer ID (never reused within a session).
+- Each todo must have a non-empty title string.
+- Each todo must have a boolean completed status.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Interaction & Stability
+The interface is strictly a console-based menu that loops until explicit exit. The application must NEVER crash on invalid input. User feedback is required for every action. All menu inputs and edge cases (e.g., empty lists, invalid IDs) must be handled gracefully.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Code Quality & Readability
+Code must be written in Python 3.x and be PEP-8 compliant. Naming must be descriptive and self-explanatory. The code must be readable by a Computer Science beginner (Grade 10–12 level). Comments should explain *why* something is done, not the obvious *what*.
 
-### [PRINCIPLE_6_NAME]
+## Success Criteria
 
+- **Execution**: App runs via `python todo_app.py`.
+- **Functionality**: All CRUD operations work correctly.
+- **Stability**: Zero runtime exceptions during normal use.
+- **Readability**: Code meets the "Grade 10–12 beginner" readability standard.
+- **Future-Proofing**: Provides a ready foundation for Phase II (persistence/testing).
 
-[PRINCIPLE__DESCRIPTION]
+## Testing & Validation
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Phase I Scope**: Manual console testing is sufficient.
+**Mandatory Checks**:
+- Empty todo list handling.
+- Invalid ID handling (update/delete non-existent items).
+- Invalid menu input handling (non-integers, out-of-bounds).
+- Whitespace-only title handling.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution defines the non-negotiable rules for **Phase I** of the project.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+- **Amendments**: Require documentation and approval.
+- **Phase Constraints**: All changes must respect the "Phase I" scope constraints (e.g., single file, no persistence) until a **Phase II** amendment is formally ratified.
+- **Compliance**: All code reviews must verify compliance with these principles.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-30 | **Last Amended**: 2026-01-30
